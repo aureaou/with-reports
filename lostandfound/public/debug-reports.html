@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug My Reports</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+        .section { background: white; padding: 20px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        h2 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .info { background: #e7f3ff; padding: 10px; margin: 10px 0; border-left: 4px solid #007bff; }
+        .error { background: #ffe7e7; padding: 10px; margin: 10px 0; border-left: 4px solid #ff0000; }
+        .success { background: #e7ffe7; padding: 10px; margin: 10px 0; border-left: 4px solid #00cc00; }
+        table { width: 100%; border-collapse: collapse; }
+        table td, table th { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        table th { background: #f0f0f0; font-weight: bold; }
+        pre { background: #f0f0f0; padding: 10px; overflow-x: auto; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; margin: 5px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+<h1>🔍 Debug: My Reports</h1>
+
+<div class="section">
+    <h2>1. Current localStorage</h2>
+    <table>
+        <tr>
+            <th>Key</th>
+            <th>Value</th>
+        </tr>
+        <tr id="storage-row"></tr>
+    </table>
+    <p id="user-id-status"></p>
+</div>
+
+<div class="section">
+    <h2>2. Test Database</h2>
+    <button onclick="testDatabase()">Check Database</button>
+    <div id="database-result"></div>
+</div>
+
+<div class="section">
+    <h2>3. Test API Endpoint</h2>
+    <button onclick="testAPI()">Test API /api/items?reporter_id=X</button>
+    <div id="api-result"></div>
+</div>
+
+<div class="section">
+    <h2>4. Simulate loadMyItems()</h2>
+    <button onclick="simulateLoadMyItems()">Simulate Frontend Load</button>
+    <div id="simulate-result"></div>
+</div>
+
+<div class="section">
+    <h2>5. Manual Query Test</h2>
+    <label>Enter User ID: <input id="manual-user-id" type="number" value="1"></label>
+    <button onclick="testManualQuery()">Test Query</button>
+    <div id="manual-result"></div>
+</div>
+
+<script>
+// Show current localStorage
+const userId = localStorage.getItem('dorsu_user_id');
+const extractedId = userId ? userId.replace('user_', '') : 'NOT SET';
+
+document.getElementById('storage-row').innerHTML = `
+    <td>dorsu_user_id</td>
+    <td>${userId ? userId : '<span style="color:red;">NOT SET</span>'}</td>
+`;
+
+document.getElementById('user-id-status').innerHTML = `
+    <strong>Extracted User ID:</strong> ${extractedId}<br>
+    <strong>Will query for reporter_id:</strong> ${extractedId}
+`;
+
+async function testDatabase() {
+    const result = document.getElementById('database-result');
+    try {
+        const response = await fetch('final-fix.php');
+        const html = await response.text();
+        
+        // Extract just the table from the response
+        const tableMatch = html.match(/<h2>4\. After Fix.*?<\/table>/s);
+        if(tableMatch) {
+            result.innerHTML = '<div class="success">✓ Database check successful</div>' + tableMatch[0];
+        } else {
+            result.innerHTML = '<div class="error">Could not parse database info</div>';
+        }
+    } catch(e) {
+        result.innerHTML = '<div class="error">Error: ' + e.message + '</div>';
+    }
+}
+
+async function testAPI() {
+    const result = document.getElementById('api-result');
+    const userId = localStorage.getItem('dorsu_user_id');
+    const extractedId = userId ? userId.replace('user_', '') : '';
+    
+    if(!extractedId) {
+        result.innerHTML = '<div class="error">❌ No user ID in localStorage</div>';
+        return;
+    }
+    
+    try {
+        const url = `/lostandfound/index.php?route=/api/items?reporter_id=${extractedId}`;
+        result.innerHTML = `<div class="info">Testing: ${url}</div>`;
+        
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        result.innerHTML += `<div class="success">✓ API Response received</div>
+                             <p><strong>Items found:</strong> ${Array.isArray(data) ? data.length : 0}</p>
+                             <pre>${JSON.stringify(data, null, 2)}</pre>`;
+    } catch(e) {
+        result.innerHTML += '<div class="error">Error: ' + e.message + '</div>';
+    }
+}
+
+async function simulateLoadMyItems() {
+    const result = document.getElementById('simulate-result');
+    const userId = localStorage.getItem('dorsu_user_id');
+    const extractedId = userId ? userId.replace('user_', '') : '';
+    
+    result.innerHTML = `
+        <p><strong>Step 1:</strong> Get localStorage</p>
+        <p>localStorage.getItem('dorsu_user_id') = ${userId || 'NULL'}</p>
+        
+        <p><strong>Step 2:</strong> Extract ID</p>
+        <p>localUserId = ${extractedId}</p>
+        
+        <p><strong>Step 3:</strong> Build API URL</p>
+        <p>URL = /api/items?reporter_id=${extractedId}</p>
+    `;
+    
+    if(!extractedId) {
+        result.innerHTML += '<div class="error">❌ Cannot proceed - no user ID</div>';
+        return;
+    }
+    
+    try {
+        const response = await fetch(`/lostandfound/index.php?route=/api/items?reporter_id=${extractedId}`);
+        const items = await response.json();
+        
+        result.innerHTML += `
+            <p><strong>Step 4:</strong> Fetch items</p>
+            <p>Items returned: ${items.length}</p>
+            <pre>${JSON.stringify(items, null, 2)}</pre>
+            
+            <p><strong>Step 5:</strong> Update stats</p>
+            <ul>
+                <li>Total: ${items.length}</li>
+                <li>Pending: ${items.filter(i => i.status === 'pending').length}</li>
+                <li>Approved: ${items.filter(i => i.status === 'verified' || i.status === 'found').length}</li>
+                <li>Declined: ${items.filter(i => i.status === 'claimed').length}</li>
+            </ul>
+        `;
+    } catch(e) {
+        result.innerHTML += '<div class="error">Error: ' + e.message + '</div>';
+    }
+}
+
+async function testManualQuery() {
+    const result = document.getElementById('manual-result');
+    const userId = document.getElementById('manual-user-id').value;
+    
+    try {
+        const response = await fetch(`/lostandfound/index.php?route=/api/items?reporter_id=${userId}`);
+        const data = await response.json();
+        
+        result.innerHTML = `<div class="success">✓ Query for user ${userId}</div>
+                            <p><strong>Items found:</strong> ${Array.isArray(data) ? data.length : 0}</p>
+                            <pre>${JSON.stringify(data, null, 2)}</pre>`;
+    } catch(e) {
+        result.innerHTML = '<div class="error">Error: ' + e.message + '</div>';
+    }
+}
+
+// Auto-run the simulation
+window.addEventListener('load', () => {
+    console.log('Page loaded. Running automatic tests...');
+    testDatabase();
+    setTimeout(() => testAPI(), 500);
+    setTimeout(() => simulateLoadMyItems(), 1000);
+});
+</script>
+
+</body>
+</html>

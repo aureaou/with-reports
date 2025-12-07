@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - DORSU Lost Item Locator</title>
+<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="auth-page">
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <img src="assets/logo.svg" alt="DORSU Lost & Found" class="auth-logo">
+      <h1>Login</h1>
+    </div>
+    
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" class="form-control" placeholder="your@email.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" class="form-control" placeholder="Enter your password" required>
+      </div>
+      
+      <div id="errorMessage" class="error-message"></div>
+      
+      <button type="submit" class="btn-primary w-100">Login</button>
+    </form>
+    
+    <div id="successMessage" class="success-message"></div>
+    
+    <div class="auth-footer">
+      <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)}
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  
+  const email = document.getElementById('email').value.trim()
+  const password = document.getElementById('password').value
+  const errorDiv = document.getElementById('errorMessage')
+  errorDiv.textContent = ''
+  
+  if(!email || !password) {
+    errorDiv.textContent = 'Email and password are required'
+    return
+  }
+  
+  if(!validEmail(email)) {
+    errorDiv.textContent = 'Invalid email format'
+    return
+  }
+  
+  const fd = new FormData()
+  fd.append('email', email)
+  fd.append('password', password)
+  
+  const r = await fetch('index.php?route=/api/auth/login', {method: 'POST', body: fd})
+  const j = await r.json()
+  
+  console.log('Response status:', r.status)
+  console.log('Response body:', j)
+  
+  if(!r.ok) {
+    errorDiv.textContent = j.error || 'Login failed'
+    return
+  }
+  
+  // Show success message
+  const successDiv = document.getElementById('successMessage')
+  successDiv.innerHTML = '<div class="alert alert-success">Login successful! Redirecting...</div>'
+  successDiv.style.display = 'block'
+  
+  // Store user ID and redirect after 1.5 seconds
+  localStorage.setItem('dorsu_user_id', 'user_' + j.id)
+  
+  setTimeout(() => {
+    window.location.href = 'index.html'
+  }, 1500)
+})
+</script>
+</body>
+</html>

@@ -1,0 +1,923 @@
+/* ---------------------------------------------------- */
+/* 🔑 LOST AND FOUND - MODERN 3D / SOFT UI DESIGN (SKY BLUE SHADOWS) 🔑 */
+/* ---------------------------------------------------- */
+
+/* Custom properties for colors */
+:root {
+    /* Main Colors */
+    --white: #ffffff;
+    --light-bg: #ffffff; /* PURE WHITE Background */
+    --main-blue: #1e88e5; 
+    --soft-blue: #a0c3ff; /* Ang base nga Sky Blue */
+    --text-dark: #333333cb;
+
+    /* Soft UI / Neumorphism Shadows - PERMANENTENG SKY BLUE/SOFT SHADOW */
+    --shadow-light: #ffffff; /* Light Shadow for highlight */
+    --shadow-dark: rgba(160, 195, 255, 0.5); /* Sky Blue Shadow (Gi-ilisdan gikan sa gray) */
+}
+
+/* 1. Body and Global Reset */
+body {
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+    margin: 0;
+    background: var(--light-bg);
+    color: var(--text-dark);
+}
+
+/* Global Button & Input Reset */
+button, input, select, textarea {
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+/* 2. Header (Top Bar) - Naa na sad Sky Blue Shadow */
+header {
+    background: var(--light-bg);
+    color: var(--text-dark);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: 0 0 20px 20px;
+    gap: 12px;
+    /* Sky Blue Shadow sa Header */
+    box-shadow: 0 4px 12px rgba(160, 195, 255, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.header-spacer {
+    flex: 1;
+}
+
+.profile-container {
+    position: relative;
+}
+
+h1, .brand img {
+    margin: 0;
+}
+.brand img {
+    height: 24px;
+}
+.brand img{
+    height: 28px;
+    width: auto;
+    display: block;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.profile-btn {
+    background: var(--light-bg);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--main-blue);
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+    transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+}
+
+.profile-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--light-bg);
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.3s ease;
+    margin-top: 8px;
+    min-width: 150px;
+    z-index: 1000;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logout-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dark);
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 600;
+    width: 100%;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(160, 195, 255, 0.2);
+    color: var(--main-blue);
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Main Layout - Grid para sa Menu sa Left Kilid */
+.layout {
+    display: grid;
+    grid-template-columns: 240px 1fr; /* MENU SA LEFT (240px), CONTENT SA RIGHT (1fr) */
+    grid-auto-flow: row;
+    gap: 20px;
+    padding: 20px;
+    max-width: 100%;
+    margin: 0;
+    width: 100%;
+}
+
+/* 4. Soft UI Components (Cards/Sections) - Ang tanang dagkong kahon */
+.map-section, .found-section, .my-section, .report-section, .modal-card {
+    background: var(--light-bg);
+    border-radius: 20px; 
+    padding: 16px;
+    /* 🔑 NEUMORPHISM EFFECT (OUTER EMBOSS) 🔑 - SKY BLUE SHADOW */
+    box-shadow: 8px 8px 16px var(--shadow-dark),
+                -8px -8px 16px var(--shadow-light);
+    border: none;
+}
+
+/* Sidebar (Menu Box) */
+.sidebar {
+    background: var(--light-bg); 
+    border-radius: 20px;
+    padding: 20px;
+    /* 🔑 NEUMORPHISM EFFECT (OUTER EMBOSS) 🔑 - SKY BLUE SHADOW */
+    box-shadow: 8px 8px 16px var(--shadow-dark),
+                -8px -8px 16px var(--shadow-light);
+    border: none;
+}
+
+/* 5. Sidebar Navigation (Nav Buttons) */
+.sidebar {
+    padding: 20px;
+}
+.sidebar nav {
+    display: grid;
+    gap: 12px;
+}
+.sidebar button {
+    padding: 12px 16px;
+    border-radius: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: var(--light-bg); 
+    border: none;
+    cursor: pointer;
+    
+    /* 🔑 NEUMORPHISM EFFECT (BUTTON RAISED/OUT) 🔑 - SKY BLUE SHADOW */
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+}
+
+/* Active Button (Pressed/Depressed Effect) */
+.sidebar button.active {
+    color: var(--main-blue);
+    /* 🔑 NEUMORPHISM EFFECT (BUTTON PRESSED/IN) 🔑 - SKY BLUE INSET SHADOW */
+    box-shadow: inset 4px 4px 8px rgba(160, 195, 255, 0.5), 
+                inset -4px -4px 8px var(--shadow-light);
+}
+
+.sidebar button:not(.active):hover {
+    color: var(--main-blue);
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+}
+
+/* 6. Form Inputs (Filter, Report Form) */
+input, select, textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--light-bg); 
+    
+    /* 🔑 NEUMORPHISM EFFECT (INPUT DEPRESSED/IN) 🔑 - SKY BLUE INSET SHADOW */
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light);
+    color: var(--text-dark);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light),
+                0 0 0 2px var(--main-blue);
+}
+
+/* 7. Primary Buttons */
+.btn-primary, button[type="submit"], #applyFilters {
+    background: var(--main-blue);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    
+    /* 🔑 NEUMORPHISM EFFECT (BUTTON RAISED/OUT) 🔑 - PAGGAMIT SA LIGHT BLUE SHADOW */
+    box-shadow: 6px 6px 12px rgba(30, 136, 229, 0.4),
+                -6px -6px 12px var(--shadow-light);
+}
+
+.btn-primary:hover, button[type="submit"]:hover, #applyFilters:hover {
+    transform: translateY(-1px);
+    box-shadow: 8px 8px 16px rgba(30, 136, 229, 0.6),
+                -8px -8px 16px var(--shadow-light);
+}
+
+.btn-secondary, #closeAuth {
+    background: var(--light-bg); 
+    color: var(--main-blue);
+    border: 1px solid var(--soft-blue);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 600;
+    
+    /* 🔑 NEUMORPHISM EFFECT (BUTTON RAISED/OUT) 🔑 - SKY BLUE SHADOW */
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+}
+
+
+/* 8. Map and Content Sections */
+#map {
+    width: 100%;
+    height: 540px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.map-section .filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.map-section #list {
+    margin-bottom: 20px;
+}
+
+/* 9. Item Cards (Recent Items/Grid) */
+.card {
+    border: none;
+    border-radius: 15px;
+    background: var(--light-bg); 
+    overflow: hidden;
+    padding: 0;
+    
+    /* 🔑 NEUMORPHISM EFFECT (CARD RAISED/OUT) 🔑 - SKY BLUE SHADOW */
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: #f0f0f0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+.card .card-body{
+    padding: 12px;
+}
+
+/* 10. Modal (Login/Signup) */
+.modal-card {
+    min-width: 480px;
+    max-width: 90%;
+}
+
+.tabs button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: var(--light-bg); 
+    color: var(--text-dark);
+    font-weight: 600;
+    
+    /* 🔑 NEUMORPHISM EFFECT (TAB RAISED/OUT) 🔑 - SKY BLUE SHADOW */
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+}
+
+.tabs button.active {
+    background: var(--main-blue);
+    color: var(--white);
+    
+    /* 🔑 NEUMORPHISM EFFECT (TAB ACTIVE/PRESSED) 🔑 */
+    box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Cleanup existing styles (list view) */
+.item{ /* For list view */
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--light-bg); 
+     /* 🔑 NEUMORPHISM EFFECT (ITEM RAISED/OUT) 🔑 - SKY BLUE SHADOW */
+    box-shadow: 3px 3px 6px var(--shadow-dark),
+                -3px -3px 6px var(--shadow-light);
+}
+.item:hover {
+    transform: translateY(-1px);
+}
+
+/* Existing utility styles (like badge, filters) - Adjust for new colors */
+.badge.lost{background:#ffe5e5;color:#a40000}
+.badge.found{background:#e5f3ff;color:#0040a4}
+.badge.pending{background:#fff3e0;color:#e65100}
+.badge.verified{background:#e8f5e9;color:#2e7d32}
+.badge.claimed{background:#f3e5f5;color:#6a1b9a}
+
+/* Adjusting the grid gap for content sections */
+.content{
+    display: grid;
+    gap: 20px;
+}
+
+/* Final touches for the form layout */
+form {
+    display: grid;
+    gap: 12px;
+}
+
+.form-section {
+    margin-top: 8px;
+}
+
+.dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--main-blue);
+    background: var(--light-bg);
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+.preview-grid img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.coords {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.hidden { display: none !important; }
+
+/* Hidden class for visibility toggle */
+.hidden {
+    display: none !important;
+}
+
+/* --------- AUTH MODAL STYLES --------- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-overlay.hidden {
+    display: none !important;
+}
+
+.modal-card {
+    background: var(--light-bg);
+    border-radius: 20px;
+    padding: 24px;
+    min-width: 420px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid rgba(160, 195, 255, 0.2);
+}
+
+.tabs button {
+    border: none;
+    background: transparent;
+    color: var(--text-dark);
+    font-weight: 600;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tabs button.active {
+    color: var(--main-blue);
+    border-bottom-color: var(--main-blue);
+    box-shadow: none;
+}
+
+.pane {
+    display: grid;
+    gap: 16px;
+}
+
+.pane.hidden {
+    display: none;
+}
+
+/* Form groups */
+.pane label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.pane input[type="text"],
+.pane input[type="email"],
+.pane input[type="password"],
+.pane input[type="tel"],
+.pane input[type="date"],
+.pane input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--light-bg);
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light);
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.pane input[type="text"]:focus,
+.pane input[type="email"]:focus,
+.pane input[type="password"]:focus,
+.pane input[type="tel"]:focus,
+.pane input[type="date"]:focus,
+.pane input[type="number"]:focus {
+    outline: none;
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light),
+                0 0 0 2px var(--main-blue);
+}
+
+/* Radio buttons and checkboxes */
+.pane input[type="radio"],
+.pane input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.pane label:has(input[type="radio"]),
+.pane label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Password rules */
+.password-rules {
+    background: rgba(160, 195, 255, 0.1);
+    border-left: 3px solid var(--main-blue);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-dark);
+}
+
+.password-rules p {
+    margin: 0 0 8px 0;
+    font-weight: 600;
+}
+
+.password-rules ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.password-rules li {
+    margin-bottom: 4px;
+}
+
+/* Error message */
+.error-message {
+    background: #ffe5e5;
+    color: #a40000;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 3px solid #a40000;
+    font-size: 14px;
+    display: none;
+}
+
+.error-message:not(:empty) {
+    display: block;
+}
+
+/* Row and column utilities */
+.row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(1fr, 1fr));
+    gap: 0;
+}
+
+.row.g-2 {
+    gap: 12px;
+}
+
+.col-md-6 {
+    grid-column: span 1;
+}
+
+@media (max-width: 600px) {
+    .row.g-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .col-md-6 {
+        grid-column: span 1;
+    }
+    
+    .modal-card {
+        min-width: calc(100% - 40px);
+    }
+}
+
+/* Utility classes */
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-3 { margin-bottom: 24px; }
+.ms-3 { margin-left: 24px; }
+.d-none { display: none; }
+.w-100 { width: 100%; }
+.small { font-size: 13px; }
+
+/* Buttons in modal */
+.modal-card .btn-primary {
+    width: 100%;
+}
+
+.modal-card .btn-secondary {
+    width: 100%;
+    background: var(--light-bg);
+    color: var(--main-blue);
+    border: 1px solid var(--soft-blue);
+}
+
+.modal-card .btn-secondary:hover {
+    background: rgba(160, 195, 255, 0.1);
+}
+
+/* Close button styling */
+#closeAuth {
+    width: 100%;
+    box-shadow: 4px 4px 8px var(--shadow-dark),
+                -4px -4px 8px var(--shadow-light);
+}
+
+#closeAuth:hover {
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+}
+
+/* --------- AUTH PAGES (LOGIN/SIGNUP) STYLES --------- */
+body.auth-page {
+    background: linear-gradient(135deg, var(--soft-blue) 0%, rgba(160, 195, 255, 0.3) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+}
+
+.auth-card {
+    background: var(--light-bg);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1),
+                8px 8px 16px var(--shadow-dark),
+                -8px -8px 16px var(--shadow-light);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-logo {
+    height: 60px;
+    width: auto;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.auth-header h1 {
+    font-size: 28px;
+    color: var(--main-blue);
+    margin: 0;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--light-bg);
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light);
+    color: var(--text-dark);
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light),
+                0 0 0 2px var(--main-blue);
+}
+
+.form-control::placeholder {
+    color: rgba(51, 51, 51, 0.6);
+}
+
+.radio-group {
+    display: flex;
+    gap: 24px;
+    margin-top: 8px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    margin: 0;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+    margin-right: 8px;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+.error-message {
+    background: #ffe5e5;
+    color: #a40000;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #a40000;
+    font-size: 14px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.error-message:not(:empty) {
+    display: block;
+}
+
+.success-message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: none;
+}
+
+.success-message .alert {
+    background: #e5ffe5;
+    color: #004000;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #00a400;
+    font-size: 14px;
+    margin: 0;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(160, 195, 255, 0.2);
+}
+
+.auth-footer p {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: var(--main-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* --------- MY REPORTS STATS --------- */
+.my-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--light-bg);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 6px 6px 12px var(--shadow-dark),
+                -6px -6px 12px var(--shadow-light);
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--main-blue);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-transform: capitalize;
+}
+
+/* --------- EDIT MODAL --------- */
+#editModal.modal-overlay {
+    display: flex;
+}
+
+#editModal.modal-overlay.hidden {
+    display: none !important;
+}
+
+#editModal .modal-card {
+    min-width: 450px;
+}
+
+#editModal h3 {
+    margin-top: 0;
+    color: var(--main-blue);
+    margin-bottom: 16px;
+}
+
+#editForm .form-group {
+    margin-bottom: 12px;
+}
+
+#editForm label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+#editForm input,
+#editForm select,
+#editForm textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--light-bg);
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light);
+    color: var(--text-dark);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+#editForm input:focus,
+#editForm select:focus,
+#editForm textarea:focus {
+    outline: none;
+    box-shadow: inset 2px 2px 5px var(--shadow-dark),
+                inset -2px -2px 5px var(--shadow-light),
+                0 0 0 2px var(--main-blue);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+/* Responsive design for auth pages */
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 24px;
+    }
+    
+    .auth-logo {
+        height: 50px;
+    }
+    
+    .auth-header h1 {
+        font-size: 24px;
+    }
+    
+    .radio-group {
+        gap: 16px;
+    }
+    
+    .row {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}

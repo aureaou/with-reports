@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .response { background: #f0f0f0; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+        pre { background: white; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+<h1>API Test - My Reports</h1>
+
+<h2>Test 1: Get all items for user ID 1</h2>
+<button onclick="testAPI('/lostandfound/index.php?route=/api/items?reporter_id=1')">Test API</button>
+<div id="result1" class="response"></div>
+
+<h2>Test 2: Get all items (no filter)</h2>
+<button onclick="testAPI('/lostandfound/index.php?route=/api/items')">Test API</button>
+<div id="result2" class="response"></div>
+
+<h2>Test 3: Get items with pending status</h2>
+<button onclick="testAPI('/lostandfound/index.php?route=/api/items?status=pending')">Test API</button>
+<div id="result3" class="response"></div>
+
+<h2>Current localStorage</h2>
+<div id="storage" class="response"></div>
+
+<script>
+// Show current localStorage
+document.getElementById('storage').innerHTML = '<pre>' + JSON.stringify({
+    'dorsu_user_id': localStorage.getItem('dorsu_user_id'),
+    'extracted_id': localStorage.getItem('dorsu_user_id') ? localStorage.getItem('dorsu_user_id').replace('user_', '') : 'not set'
+}, null, 2) + '</pre>';
+
+async function testAPI(url) {
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        const resultId = event.target.parentElement.querySelector('[id^="result"]').id;
+        document.getElementById(resultId).innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+    } catch(e) {
+        document.getElementById(event.target.parentElement.querySelector('[id^="result"]').id).innerHTML = '<p style="color:red;">Error: ' + e.message + '</p>';
+    }
+}
+</script>
+
+</body>
+</html>
